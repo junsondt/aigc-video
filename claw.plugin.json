@@ -1,0 +1,51 @@
+{
+  "id": "aigc-video",
+  "name": "AI 视频",
+  "version": "0.1.0",
+  "main": "index.ts",
+  "summary": "用文字、图片、视频或音频参考生成短视频",
+  "configSchema": {
+    "scope": "agent",
+    "fields": [
+      {
+        "key": "apiToken",
+        "label": "访问令牌（Ascent API Key）",
+        "type": "secret",
+        "required": true,
+        "placeholder": "sk- 开头，在 Ascent 控制台创建"
+      },
+      {
+        "key": "apiBaseUrl",
+        "label": "生成服务地址（不填则用官方地址）",
+        "type": "text",
+        "required": false,
+        "placeholder": "https://api-generate.creator.ascent-ai.cn/api/v1",
+        "validation": {
+          "pattern": "^(https?://.*)?$",
+          "message": "要以 http:// 或 https:// 开头"
+        }
+      },
+      {
+        "key": "defaultModel",
+        "label": "默认模型（不填则用 ascent-x3-quality-lite）",
+        "type": "text",
+        "required": false,
+        "placeholder": "ascent-x3-quality-lite"
+      },
+      {
+        "key": "autoApproveLimit",
+        "label": "免确认金额（元）：单次不超过它时不弹窗，填 0 表示收费前都要确认",
+        "type": "number",
+        "required": false,
+        "default": 0
+      },
+      {
+        "key": "waitMinutes",
+        "label": "最多等待几分钟（1～40，不填则 10），超过后先返回任务编号",
+        "type": "number",
+        "required": false,
+        "default": 10
+      }
+    ]
+  }
+}
